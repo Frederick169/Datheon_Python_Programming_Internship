@@ -1,8 +1,8 @@
-## Datheon Python Programming Internship
+# Datheon Python Programming Internship
 
 Source code for my Python Programming Internship at Datheon.
 
-## Project: Hangman
+## Project 1: Hangman
 
 A terminal-based Hangman game written in Python. Guess the hidden, word one letter at a time, before the gallows is complete.
 
@@ -52,4 +52,61 @@ Press `Ctrl+C` at any time to quit.
 hangman/
 ├── hangman.py   # the game
 └── README.md    # this file
+```
+
+
+## Project 2: Portfolio Tracker
+
+A command-line stock portfolio tracker written in Python. It records buys, compares invested capital with market value and saves the results to `portfolio_summary.csv`.
+
+### Features
+- Stores positions in a dictionary, using a weighted average price for repeat buys
+- Reads prices from `sample_prices.csv`, or live with `yfinance`
+- Shows percentage gain/loss per holding and in total
+- Reloads saved positions on the next run
+
+### Requirements
+
+- Python 3 
+- A terminal with Unicode support (Windows Terminal, macOS Terminal and most Linux terminals work)
+
+### How to run
+
+On macOS or Linux, use:
+```
+python3 portfolio.py             # sample CSV prices
+```
+```
+python3 portfolio.py --live      # live prices via yfinance
+```
+
+On Windows, you may need to use:
+```
+py portfolio.py
+```
+For live prices:
+```
+py -m pip install -r requirements.txt
+py portfolio.py --live
+```
+
+### How to use it
+
+1. Enter a ticker, shares and buy price for each purchase.
+2. Leave the ticker blank to finish.
+
+### Notes
+- Sample prices are made up.
+- All prices are assumed to be in one currency.
+- Sales, fees and dividends are not tracked.
+
+### Project structure
+
+```
+portfolio-tracker/
+├── portfolio.py          # main program
+├── sample_prices.csv     # made-up prices for testing
+├── requirements.txt      # yfinance, for live prices
+├── README.md             # description and usage
+└── .gitignore            # files Git should skip
 ```
