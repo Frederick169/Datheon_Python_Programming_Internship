@@ -55,6 +55,7 @@ hangman/
 ```
 
 
+
 ## Project 2: Portfolio Tracker
 
 A command-line stock portfolio tracker written in Python. It records buys, compares invested capital with market value and saves the results to `portfolio_summary.csv`.
