@@ -4,7 +4,7 @@ Source code for my Python Programming Internship at Datheon.
 
 ## Project 1: Hangman
 
-A terminal-based Hangman game written in Python. Guess the hidden, word one letter at a time, before the gallows is complete.
+A terminal-based Hangman game written in Python. Guess the hidden word one letter at a time, before the gallows is complete.
 
 ### Features
 
@@ -19,11 +19,11 @@ A terminal-based Hangman game written in Python. Guess the hidden, word one lett
 ### Requirements
 
 - Python 3 (no extra packages needed)
-- A terminal with Unicode support (Windows Terminal, macOS Terminal and most Linux terminals work)
+- Any terminal (the artwork is plain ASCII)
 
 ### How to run
 
-```bash
+```
 python3 hangman.py
 ```
 
@@ -31,7 +31,7 @@ On Windows you may need to use `py hangman.py` instead.
 
 On Linux and macOS you can also make the file executable and run it directly:
 
-```bash
+```
 chmod +x hangman.py
 ./hangman.py
 ```
@@ -51,9 +51,9 @@ Press `Ctrl+C` at any time to quit.
 ```
 hangman/
 ├── hangman.py   # the game
-└── README.md    # this file
+├── README.md    # this file
+└── .gitignore   # files Git should skip
 ```
-
 
 
 ## Project 2: Portfolio Tracker
@@ -69,7 +69,7 @@ A command-line stock portfolio tracker written in Python. It records buys, compa
 ### Requirements
 
 - Python 3 
-- A terminal with Unicode support (Windows Terminal, macOS Terminal and most Linux terminals work)
+- Any terminal will work
 
 ### How to run
 
