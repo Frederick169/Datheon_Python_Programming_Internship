@@ -63,7 +63,7 @@ class Hangman:
 
     def guess(self, letter):
         letter = letter.strip().lower()
-        if len(letter) != 1 or not letter.isalpha():
+        if len(letter) != 1 or not letter.isalpha() or not letter.isascii():
             return "invalid"
         if letter in self.guessed:
             return "repeat"
@@ -95,21 +95,21 @@ def draw_gallows(misses, state="playing"):
     def rope(text):
         return paint(text, ROPE)
 
-    post = wood("    ║")
+    post = wood("    |")
     lines = [
-        wood("    ╔" + "═" * 11) + rope("╤") + wood("═══"),
-        post + wood("/") + " " * 10 + rope("│"),
-        post + " " * 11 + rope("│"),
-        post + " " * 9 + fig("╭─┴─╮", 1),
-        post + " " * 9 + fig(f"│{face}│", 1),
-        post + " " * 9 + fig("╰─┬─╯" if m >= 2 else "╰───╯", 1),
-        post + " " * 10 + fig("/", 3) + fig("│", 2) + fig("\\", 4),
-        post + " " * 9 + fig("/", 3) + " " + fig("│", 2) + " " + fig("\\", 4),
-        post + " " * 11 + fig("│", 2),
+        wood("    +" + "=" * 11) + rope("+") + wood("==="),
+        post + wood("/") + " " * 10 + rope("|"),
+        post + " " * 11 + rope("|"),
+        post + " " * 9 + fig(".-+-.", 1),
+        post + " " * 9 + fig(f"|{face}|", 1),
+        post + " " * 9 + fig("'-+-'" if m >= 2 else "'---'", 1),
+        post + " " * 10 + fig("/", 3) + fig("|", 2) + fig("\\", 4),
+        post + " " * 9 + fig("/", 3) + " " + fig("|", 2) + " " + fig("\\", 4),
+        post + " " * 11 + fig("|", 2),
         post + " " * 10 + fig("/", 5) + " " + fig("\\", 6),
         post + " " * 9 + fig("/", 5) + "   " + fig("\\", 6),
         post,
-        wood("  ══╩" + "═" * 19),
+        wood("  ==+" + "=" * 19),
     ]
     return "\n" + "\n".join(lines)
 
@@ -164,7 +164,11 @@ def play_round():
 def main():
     while True:
         play_round()
-        if input("\nPlay again? (y/n): ").strip().lower() != "y":
+        try:
+            again = input("\nPlay again? (y/n): ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            again = "n"
+        if again != "y":
             print("Thanks for playing!")
             break
 
